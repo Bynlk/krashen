@@ -21,6 +21,12 @@ export function parseOutputLength(raw) {
   return /^\d+$/.test(trimmed) ? Number(trimmed) : NaN;
 }
 
+// Unlike the total length, the sentence limit can be left blank.
+export function parseSentenceLengthCeiling(raw) {
+  if (typeof raw === 'string' && raw.trim() === '') return null;
+  return parseOutputLength(raw);
+}
+
 export const DEFAULT_CONFIG = {
   cefrLevel: 'A2',
   wordCap: 1000,
@@ -68,10 +74,9 @@ export function validateConfig(config) {
     errors.push(`length must be a whole number from ${OUTPUT_LENGTH_MIN} to ${OUTPUT_LENGTH_MAX} (digits only)`);
   }
 
-  if (config.sentenceLengthCeiling !== null && config.sentenceLengthCeiling !== undefined) {
-    if (typeof config.sentenceLengthCeiling !== 'number' || config.sentenceLengthCeiling <= 0) {
-      errors.push('sentence length ceiling must be a positive number');
-    }
+  const ceiling = config.sentenceLengthCeiling;
+  if (ceiling != null && (!Number.isInteger(ceiling) || ceiling < 1 || ceiling > 100)) {
+    errors.push('sentence length ceiling must be a whole number from 1 to 100 (digits only)');
   }
 
   return { valid: errors.length === 0, errors };
