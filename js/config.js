@@ -12,6 +12,8 @@ export const DEFAULT_MODELS = {
 // the output-token budget in js/llm.js caps out a little above it.
 export const OUTPUT_LENGTH_MIN = 50;
 export const OUTPUT_LENGTH_MAX = 3000;
+export const SENTENCE_LENGTH_MIN = 1;
+export const SENTENCE_LENGTH_MAX = 100;
 
 // Strict by design: only plain digits are accepted. parseInt() would read "1,500" as 1
 // and "12abc" as 12, silently turning a typo into a different request.
@@ -75,8 +77,8 @@ export function validateConfig(config) {
   }
 
   const ceiling = config.sentenceLengthCeiling;
-  if (ceiling != null && (!Number.isInteger(ceiling) || ceiling < 1 || ceiling > 100)) {
-    errors.push('sentence length ceiling must be a whole number from 1 to 100 (digits only)');
+  if (ceiling != null && (!Number.isInteger(ceiling) || ceiling < SENTENCE_LENGTH_MIN || ceiling > SENTENCE_LENGTH_MAX)) {
+    errors.push(`sentence length ceiling must be a whole number from ${SENTENCE_LENGTH_MIN} to ${SENTENCE_LENGTH_MAX} (digits only)`);
   }
 
   return { valid: errors.length === 0, errors };

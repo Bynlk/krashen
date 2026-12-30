@@ -12,7 +12,7 @@ _Entries are immutable once written, with one exception: when a later decision o
 
 **Decision**
 
-Use the same text input and numeric keyboard hint as Length. A blank field leaves the ceiling unset. Require plain digits and a whole number from 1 to 100 for any other input.
+For [#16](https://github.com/jeffwright13/krashen/issues/16), use the same text input and numeric keyboard hint as Length. See “2026-12-14 — Output length must be plain digits from 50 to 3000; anything else is rejected”. A blank field leaves the ceiling unset. Require plain digits and a whole number from 1 to 100 for any other input.
 
 **Rationale**
 
